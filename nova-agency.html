@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NOVA — Agence Créative</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #0e0e0e;
+      --white: #f5f3ee;
+      --accent: #c8f060;
+      --muted: #6b6b6b;
+      --card-bg: #161616;
+      --border: rgba(255,255,255,0.08);
+      --serif: 'Instrument Serif', Georgia, serif;
+      --sans: 'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: var(--sans);
+      font-weight: 300;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.25rem 4rem;
+      backdrop-filter: blur(16px);
+      background: rgba(14,14,14,0.7);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo {
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      letter-spacing: 0.1em;
+      color: var(--white);
+      text-decoration: none;
+    }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-cta {
+      background: var(--accent);
+      color: var(--black) !important;
+      padding: 0.5rem 1.25rem;
+      border-radius: 100px;
+      font-weight: 500 !important;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      justify-content: center;
+      padding: 8rem 4rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(200,240,96,0.12) 0%, transparent 70%);
+      top: -100px; right: -100px;
+      pointer-events: none;
+    }
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid rgba(200,240,96,0.3);
+      padding: 0.3rem 0.9rem;
+      border-radius: 100px;
+      margin-bottom: 2rem;
+      width: fit-content;
+    }
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(3.5rem, 8vw, 7rem);
+      line-height: 1.05;
+      font-weight: 400;
+      max-width: 800px;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+    .hero-sub {
+      margin-top: 2rem;
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 500px;
+      line-height: 1.7;
+    }
+    .hero-actions { margin-top: 3rem; display: flex; gap: 1rem; align-items: center; }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--black);
+      padding: 0.9rem 2rem;
+      border-radius: 100px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+    .btn-ghost {
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-decoration: none;
+      display: flex; align-items: center; gap: 0.4rem;
+      transition: color 0.2s;
+    }
+    .btn-ghost:hover { color: var(--white); }
+    .btn-ghost::after { content: '→'; }
+
+    .hero-scroll {
+      position: absolute; bottom: 2.5rem; left: 4rem;
+      font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--muted);
+      display: flex; align-items: center; gap: 0.75rem;
+    }
+    .hero-scroll::before {
+      content: '';
+      width: 40px; height: 1px; background: var(--muted);
+    }
+
+    /* ── SERVICES ── */
+    .section { padding: 7rem 4rem; }
+    .section-label {
+      font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      font-weight: 400;
+      line-height: 1.15;
+      max-width: 600px;
+      margin-bottom: 4rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      border: 1px solid var(--border);
+    }
+    .service-card {
+      background: var(--card-bg);
+      padding: 2.5rem;
+      border: 1px solid var(--border);
+      transition: background 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.35s ease;
+    }
+    .service-card:hover { background: #1c1c1c; }
+    .service-card:hover::after { transform: scaleX(1); }
+    .service-number {
+      font-size: 0.75rem; letter-spacing: 0.1em;
+      color: var(--muted); margin-bottom: 1.5rem;
+    }
+    .service-icon {
+      font-size: 1.75rem; margin-bottom: 1.25rem;
+    }
+    .service-card h3 {
+      font-family: var(--serif);
+      font-size: 1.35rem; font-weight: 400;
+      margin-bottom: 0.75rem;
+    }
+    .service-card p { font-size: 0.9rem; color: var(--muted); line-height: 1.65; }
+
+    /* ── ABOUT STRIP ── */
+    .about-strip {
+      background: var(--card-bg);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 6rem 4rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+    }
+    .about-strip h2 {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 400;
+      line-height: 1.2;
+    }
+    .about-strip h2 em { font-style: italic; color: var(--accent); }
+    .stats-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
+    }
+    .stat-item {}
+    .stat-num {
+      font-family: var(--serif);
+      font-size: 3rem; font-weight: 400;
+      color: var(--accent); line-height: 1;
+    }
+    .stat-label { font-size: 0.85rem; color: var(--muted); margin-top: 0.3rem; }
+
+    /* ── CONTACT ── */
+    .contact-section {
+      padding: 7rem 4rem;
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 6rem;
+      align-items: start;
+    }
+    .contact-info h2 {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 400;
+      line-height: 1.2;
+      margin-bottom: 1.25rem;
+    }
+    .contact-info h2 em { font-style: italic; color: var(--accent); }
+    .contact-info p { color: var(--muted); font-size: 0.95rem; line-height: 1.7; margin-bottom: 2.5rem; }
+    .contact-details { display: flex; flex-direction: column; gap: 1rem; }
+    .contact-detail {
+      display: flex; gap: 1rem; align-items: flex-start;
+    }
+    .contact-detail-icon {
+      width: 36px; height: 36px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem; flex-shrink: 0;
+    }
+    .contact-detail-text small { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+    .contact-detail-text p { font-size: 0.9rem; margin-top: 0.15rem; }
+
+    /* ── FORM ── */
+    .contact-form {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.5rem;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { margin-bottom: 1.25rem; }
+    .form-group label {
+      display: block;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      color: var(--white);
+      font-family: var(--sans);
+      font-size: 0.9rem;
+      font-weight: 300;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: #444; }
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: rgba(200,240,96,0.4);
+    }
+    .form-group textarea { resize: vertical; min-height: 130px; }
+    .form-group select { cursor: pointer; }
+    .form-group select option { background: #1a1a1a; }
+
+    .form-submit {
+      width: 100%;
+      background: var(--accent);
+      color: var(--black);
+      border: none;
+      padding: 1rem;
+      border-radius: 100px;
+      font-family: var(--sans);
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.15s;
+      margin-top: 0.5rem;
+      display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+    }
+    .form-submit:hover { opacity: 0.9; transform: translateY(-1px); }
+    .form-note { font-size: 0.75rem; color: var(--muted); text-align: center; margin-top: 1rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    footer p { font-size: 0.8rem; color: var(--muted); }
+    .footer-links { display: flex; gap: 2rem; }
+    .footer-links a { font-size: 0.8rem; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--white); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero-tag  { animation: fadeUp 0.6s ease both; animation-delay: 0.1s; }
+    .hero h1   { animation: fadeUp 0.7s ease both; animation-delay: 0.2s; }
+    .hero-sub  { animation: fadeUp 0.7s ease both; animation-delay: 0.35s; }
+    .hero-actions { animation: fadeUp 0.7s ease both; animation-delay: 0.5s; }
+
+    /* ── SUCCESS BANNER ── */
+    #success-banner {
+      display: none;
+      background: rgba(200,240,96,0.12);
+      border: 1px solid rgba(200,240,96,0.3);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      font-size: 0.9rem;
+      color: var(--accent);
+      margin-bottom: 1.25rem;
+    }
+
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .hero, .section, .contact-section { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .services-grid { grid-template-columns: 1fr; }
+      .about-strip { grid-template-columns: 1fr; padding: 4rem 1.5rem; gap: 3rem; }
+      .contact-section { grid-template-columns: 1fr; gap: 3rem; }
+      .form-row { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 1rem; padding: 2rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="logo">NO<span>V</span>A</a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">À propos</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#contact" class="nav-cta">Démarrer un projet</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <span class="hero-tag">Agence créative &amp; digitale</span>
+    <h1>Donnons vie à vos<br><em>idées les plus</em><br>ambitieuses.</h1>
+    <p class="hero-sub">Nous concevons des expériences digitales mémorables — de la stratégie à la mise en ligne, avec une exigence de chaque instant.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Parler de votre projet</a>
+      <a href="#services" class="btn-ghost">Découvrir nos services</a>
+    </div>
+    <div class="hero-scroll">Scroll pour explorer</div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section" id="services">
+    <div class="section-label">Ce que nous faisons</div>
+    <h2 class="section-title">Des services pensés pour <em style="font-style:italic; color:var(--accent)">votre croissance</em></h2>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-number">01</div>
+        <div class="service-icon">✦</div>
+        <h3>Stratégie &amp; Conseil</h3>
+        <p>Nous analysons votre marché et définissons une feuille de route digitale claire, orientée résultats et adaptée à vos objectifs.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-number">02</div>
+        <div class="service-icon">◈</div>
+        <h3>Design &amp; Branding</h3>
+        <p>Identités visuelles fortes, interfaces intuitives et expériences utilisateur soigneusement pensées pour marquer les esprits.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-number">03</div>
+        <div class="service-icon">⬡</div>
+        <h3>Développement Web</h3>
+        <p>Sites vitrine, e-commerce, applications sur mesure — du code propre, performant et pérenne, livré dans les délais.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT STRIP -->
+  <div class="about-strip" id="about">
+    <h2>Une équipe passionnée,<br>des <em>résultats concrets.</em></h2>
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="stat-num">120+</div>
+        <div class="stat-label">Projets livrés</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">8 ans</div>
+        <div class="stat-label">D'expérience</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">97%</div>
+        <div class="stat-label">Clients satisfaits</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Expertises clés</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <section class="contact-section" id="contact">
+    <div class="contact-info">
+      <h2>Parlons de votre <em>prochain projet.</em></h2>
+      <p>Vous avez une idée, un projet, une ambition ? Remplissez le formulaire ci-contre ou contactez-nous directement. Nous répondons sous 24 h.</p>
+      <div class="contact-details">
+        <div class="contact-detail">
+          <div class="contact-detail-icon">✉</div>
+          <div class="contact-detail-text">
+            <small>Email</small>
+            <p>contact@nova-agence.fr</p>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">☎</div>
+          <div class="contact-detail-text">
+            <small>Téléphone</small>
+            <p>+33 1 23 45 67 89</p>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">◎</div>
+          <div class="contact-detail-text">
+            <small>Localisation</small>
+            <p>Paris, France · Remote</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FORM -->
+    <div class="contact-form">
+      <div id="success-banner">✓ &nbsp;Message envoyé ! Nous reviendrons vers vous très prochainement.</div>
+      <form id="contactForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Nom complet</label>
+            <input type="text" id="name" name="name" placeholder="Jean Dupont" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Adresse email</label>
+            <input type="email" id="email" name="email" placeholder="jean@exemple.fr" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="subject">Sujet</label>
+          <select id="subject" name="subject">
+            <option value="Nouveau projet">Nouveau projet</option>
+            <option value="Demande de devis">Demande de devis</option>
+            <option value="Partenariat">Partenariat</option>
+            <option value="Autre">Autre</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" placeholder="Décrivez votre projet ou votre demande…" required></textarea>
+        </div>
+        <button type="submit" class="form-submit">
+          Envoyer le message <span>→</span>
+        </button>
+        <p class="form-note">En soumettant ce formulaire, vous acceptez d'être recontacté par l'équipe NOVA.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 NOVA Agence Créative. Tous droits réservés.</p>
+    <div class="footer-links">
+      <a href="#">Mentions légales</a>
+      <a href="#">Politique de confidentialité</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </footer>
+
+  <script>
+    const form = document.getElementById('contactForm');
+    const banner = document.getElementById('success-banner');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const name    = document.getElementById('name').value.trim();
+      const email   = document.getElementById('email').value.trim();
+      const subject = document.getElementById('subject').value;
+      const message = document.getElementById('message').value.trim();
+
+      // ── Redirection mailto ──
+      // Remplacez l'adresse ci-dessous par votre adresse email
+      const TO = 'contact@nova-agence.fr';
+
+      const body = `Bonjour,\n\nVous avez reçu un nouveau message via le formulaire de contact du site NOVA.\n\n─────────────────────────\nNom     : ${name}\nEmail   : ${email}\nSujet   : ${subject}\n─────────────────────────\n\n${message}\n\n─────────────────────────\nEnvoyé depuis nova-agence.fr`;
+
+      const mailtoLink = `mailto:${TO}?subject=[NOVA Contact] ${encodeURIComponent(subject)} — ${encodeURIComponent(name)}&body=${encodeURIComponent(body)}`;
+
+      window.location.href = mailtoLink;
+
+      banner.style.display = 'block';
+      form.reset();
+      banner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+  </script>
+</body>
+</html>
